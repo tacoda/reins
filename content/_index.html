@@ -1,0 +1,775 @@
+---
+title: "Reins"
+seo_title: "Reins — a Rack-based Ruby web framework"
+description: "Reins is a Rack-based Ruby web framework with the surface of Rails and a Cockburn-strict hexagonal architecture inside. Routing, controllers, views, an ORM, migrations, generators, and an RSpec test framework, with every piece of infrastructure behind a swappable adapter."
+social_title: "Reins — a Rack-based Ruby web framework"
+social_description: "A Rails-shaped surface over a Cockburn-strict hexagon. Install the reins-web gem, scaffold a resource, and read the whole getting-started guide on one page."
+twitter_description: "A Rails-shaped surface over a Cockburn-strict hexagon. Install the reins-web gem, scaffold a resource, and read the whole getting-started guide on one page."
+og_type: "website"
+no_favicon: true
+theme_colors:
+  - content: "#0f0509"
+voice_register: "informational"
+voice_english: "ste"
+voice_first_person: "exempt: reference page and walkthrough; every command, default, and threshold on it comes from the framework, not from me"
+styles:
+  - "nebula/reins.css"
+---
+<a class="skip" href="#overview">Skip to content</a>
+
+<div class="backdrop" aria-hidden="true">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="stars">
+    <span class="star" style="top:9%;left:18%;animation-delay:0s"></span>
+    <span class="star c" style="top:16%;left:63%;animation-delay:.7s"></span>
+    <span class="star" style="top:27%;left:41%;animation-delay:1.4s"></span>
+    <span class="star" style="top:38%;left:83%;animation-delay:2.1s"></span>
+    <span class="star c" style="top:52%;left:11%;animation-delay:.4s"></span>
+    <span class="star" style="top:61%;left:72%;animation-delay:2.8s"></span>
+    <span class="star" style="top:74%;left:33%;animation-delay:1.1s"></span>
+    <span class="star c" style="top:86%;left:57%;animation-delay:3.3s"></span>
+    <span class="star" style="top:93%;left:88%;animation-delay:1.8s"></span>
+  </div>
+</div>
+
+<div class="shell">
+
+  <!-- ============ sidebar ============ -->
+  <aside class="sidebar panel" aria-label="Page sections">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#127943;</span>
+      <span class="brand-name">Reins<b class="brand-ver">v2.0.1 &middot; reins-web</b></span>
+    </div>
+
+    <nav id="sectionnav" aria-label="On this page">
+      <h2>The framework</h2>
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#quickstart">Quickstart</a></li>
+        <li><a href="#features">Core features</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#cli">CLI reference</a></li>
+      </ul>
+
+      <h2>Getting started guide</h2>
+      <ul>
+        <li><a href="#guide">Build a blog</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#create-app">Create the application<span class="idx">1</span></a></li>
+        <li><a href="#say-hello">Say hello<span class="idx">2</span></a></li>
+        <li><a href="#generate-post">Generate a Post<span class="idx">3</span></a></li>
+        <li><a href="#validations">Add validations<span class="idx">4</span></a></li>
+        <li><a href="#index-view">Customize the index<span class="idx">5</span></a></li>
+        <li><a href="#logger">Use Reins.logger<span class="idx">6</span></a></li>
+        <li><a href="#comments">Add comments<span class="idx">7</span></a></li>
+        <li><a href="#test-model">Test the model<span class="idx">8</span></a></li>
+        <li><a href="#test-controller">Test the controller<span class="idx">9</span></a></li>
+        <li><a href="#deploy">Deploy notes<span class="idx">10</span></a></li>
+        <li><a href="#recap">What you used</a></li>
+        <li><a href="#errors">Common errors</a></li>
+      </ul>
+
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href="#next">Where to go next</a></li>
+      </ul>
+    </nav>
+
+    <div class="side-promo">
+      <p>The gem goes by <code>reins-web</code>, because another gem already holds the name <code>reins</code>.</p>
+      <a class="btn" href="https://rubygems.org/gems/reins-web">View on RubyGems</a>
+    </div>
+  </aside>
+
+  <!-- ============ content ============ -->
+  <main class="content" id="main">
+
+    <header class="page-head panel">
+      <h1 class="crumb"><span class="owner">tacoda</span> <span class="sep">/</span> reins<span class="pill">MIT</span></h1>
+      <p class="lede">A Rack-based Ruby web framework with the surface of Rails, built around a Cockburn-strict hexagonal architecture internally. Routing, controllers, views, an ORM, migrations, generators, middleware, environments, autoloading, and an RSpec test framework ship in the box. Every piece of infrastructure sits behind a swappable adapter, so app authors get a Rails-shaped surface and contributors get a clean port seam.</p>
+      <ul class="tags">
+        <li>ruby</li>
+        <li>rack</li>
+        <li>web-framework</li>
+        <li>hexagonal-architecture</li>
+        <li>ports-and-adapters</li>
+        <li>orm</li>
+        <li>rspec</li>
+      </ul>
+    </header>
+
+    <div class="banner">
+      <span class="medallion" aria-hidden="true">&#9889;</span>
+      <div class="banner-body">
+        <h2>Start galloping with Reins</h2>
+        <p>Rein in the power of Ruby. One gem, one command, a running app on port 8000.</p>
+      </div>
+      <a class="btn" href="#quickstart">Read the quickstart</a>
+    </div>
+
+    <div class="toolbar">
+      <span class="ctl">Ruby <span class="count">3.3+</span></span>
+      <span class="ctl">Version <span class="count">2.0.1</span></span>
+      <span class="ctl">License <span class="count">MIT</span></span>
+      <span class="spacer"></span>
+      <a class="ctl" href="https://github.com/tacoda/reins">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 4.5-1.4 4.5-5a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.6 0C5.3 3.6 4.2 3.9 4.2 3.9a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 3 9.5c0 3.6 1.7 4.7 4.5 5-.6.6-.6 1.2-.5 2V20"/></svg>
+        GitHub
+      </a>
+      <a class="ctl" href="https://rubygems.org/gems/reins-web">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18"/></svg>
+        RubyGems
+      </a>
+      <a class="btn" href="#guide">Getting started guide</a>
+    </div>
+
+    <!-- ---------- overview ---------- -->
+    <section class="panel" id="overview" aria-labelledby="overview-h">
+      <h2 id="overview-h">Overview</h2>
+      <p class="sub">A Rails-shaped surface over a strict hexagon.</p>
+
+      <p>Reins gives app authors the surface they already know. <code>Reins::Controller</code>, <code>Reins::Model::Base</code>, and <code>route { resources :foo }</code> behave the way the names suggest. Underneath, the framework is a Cockburn-strict hexagon: a pure core, explicit ports, and swappable adapters.</p>
+      <p>You do not have to think about the hexagon to build an app. That architecture starts to matter when you want to test a layer in isolation. You feel it again when you swap an adapter, or when you add a port for a domain capability of your own.</p>
+    </section>
+
+    <!-- ---------- install ---------- -->
+    <section class="panel" id="install" aria-labelledby="install-h">
+      <h2 id="install-h">Install</h2>
+      <p class="sub">Reins requires Ruby 3.3 or newer.</p>
+
+      <p>On RubyGems the framework goes by <code>reins-web</code>, because another gem already holds the name <code>reins</code>. Add it to your <code>Gemfile</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-com"># Gemfile</span>
+gem <span class="t-str">"reins-web"</span></code></pre>
+      <pre><code class="lang-shell"><span class="t-kw">bundle</span> install</code></pre>
+      <p>To get the <code>reins</code> command on its own, install the gem directly:</p>
+      <pre><code class="lang-shell"><span class="t-kw">gem</span> install reins-web</code></pre>
+    </section>
+
+    <!-- ---------- quickstart ---------- -->
+    <section class="panel" id="quickstart" aria-labelledby="quickstart-h">
+      <h2 id="quickstart-h">Quickstart</h2>
+      <p class="sub">A new app in 30 seconds.</p>
+
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> new blog
+<span class="t-kw">cd</span> blog
+<span class="t-kw">bin/setup</span>
+<span class="t-kw">reins</span> generate scaffold Post title:string body:text
+<span class="t-kw">reins</span> db:migrate
+<span class="t-kw">reins</span> server</code></pre>
+      <p>Open <code>http://localhost:8000/posts</code> and you have working CRUD.</p>
+
+      <h3>The slim profile</h3>
+      <p>Pass <code>--slim</code> when you want every adapter slot left as an explicit placeholder. Use that profile if you plan to wire your own adapters from scratch.</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> new blog <span class="t-const">--slim</span></code></pre>
+      <p>The full walkthrough is further down this page. Start at <a href="#guide">build a blog with Reins</a>.</p>
+    </section>
+
+    <!-- ---------- features ---------- -->
+    <section class="panel" id="features" aria-labelledby="features-h">
+      <h2 id="features-h">Core features</h2>
+      <p class="sub">Features built to put you in control.</p>
+
+      <ul class="grid">
+        <li class="card">
+          <h3>Rack-based</h3>
+          <p>Built on Rack, the community standard interface between Ruby web servers and frameworks.</p>
+        </li>
+        <li class="card">
+          <h3>Convention over configuration</h3>
+          <p>Models, controllers, and views load automatically. The autoloader is Zeitwerk, behind an Autoloader port.</p>
+        </li>
+        <li class="card">
+          <h3>Built-in ORM</h3>
+          <p>Validations, associations, and a chainable <code>Relation</code> with <code>where</code>, <code>order</code>, and <code>limit</code>.</p>
+        </li>
+        <li class="card">
+          <h3>Generators</h3>
+          <p><code>reins generate</code> writes models, controllers, scaffolds, migrations, ports, adapters, and use cases.</p>
+        </li>
+        <li class="card">
+          <h3>Migrations</h3>
+          <p><code>db:create</code>, <code>db:migrate</code>, <code>db:rollback</code>, and <code>db:schema:dump</code> ship with the CLI.</p>
+        </li>
+        <li class="card">
+          <h3>RSpec test framework</h3>
+          <p><code>type: :model</code> wraps each example in a transaction. <code>type: :controller</code> brings in Rack::Test and custom matchers.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ---------- architecture ---------- -->
+    <section class="panel" id="architecture" aria-labelledby="architecture-h">
+      <h2 id="architecture-h">Architecture</h2>
+      <p class="sub">A pure core, explicit ports, swappable adapters.</p>
+
+      <!-- The mermaid source for the diagram below sits in the inert
+           <script type="text/x-mermaid"> block that follows. It cannot sit in an
+           HTML comment, because a mermaid arrow is two hyphens and a right angle
+           bracket, and that sequence closes an HTML comment early. The block is
+           data, not code. Nothing executes it, and nothing renders it.
+
+           Re-render with:
+           npx -y @mermaid-js/mermaid-cli -i hexagon.mmd -o hexagon.svg -c config.json -b transparent
+           config.json sets look:classic and flowchart.htmlLabels:false, which keeps
+           the output small and emits real text nodes instead of foreignObject. -->
+      <script type="text/x-mermaid" id="hexagon-src">
+flowchart LR
+  subgraph DRIVING["driving adapters"]
+    direction TB
+    RACK["Rack"]
+    THOR["Thor"]
+  end
+  subgraph HEX["application core"]
+    direction TB
+    PIN1["HttpApp"]
+    PIN2["CommandInvoker"]
+    CORE["pure Ruby"]
+    POUT1["Repository"]
+    POUT2["TemplateEngine"]
+    POUT3["Server"]
+  end
+  subgraph DRIVEN["driven adapters"]
+    direction TB
+    SQLITE["SQLite"]
+    ERUBIS["Erubis"]
+    PUMA["Puma"]
+  end
+  RACK --> PIN1
+  THOR --> PIN2
+  PIN1 --> CORE
+  PIN2 --> CORE
+  CORE --> POUT1
+  CORE --> POUT2
+  CORE --> POUT3
+  POUT1 --> SQLITE
+  POUT2 --> ERUBIS
+  POUT3 --> PUMA
+  classDef port fill:#150710,stroke:#22d3ee,stroke-width:1.3px,color:#f7eaee;
+  classDef core fill:#2e1522,stroke:#e11d48,stroke-width:1.6px,color:#f7eaee;
+  classDef adp  fill:#221019,stroke:#b07d8c,stroke-width:1.3px,color:#f7eaee;
+  class PIN1,PIN2,POUT1,POUT2,POUT3 port;
+  class CORE core;
+  class RACK,THOR,SQLITE,ERUBIS,PUMA adp;
+      </script>
+      <figure class="diagram">
+        <div class="diagram-scroll"><svg id="rx" class="mmd" viewBox="0 0 1020 282" role="img" aria-labelledby="rx-t rx-d" xmlns="http://www.w3.org/2000/svg"><title id="rx-t">The Reins hexagon</title><desc id="rx-d">Rack and Thor are driving adapters. They call the HttpApp and CommandInvoker ports, which reach the pure Ruby core. The core calls out through the Repository, TemplateEngine and Server ports to the SQLite, Erubis and Puma driven adapters.</desc><g><marker id="rx_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z"/></marker><g class="root"><g class="clusters"><g class="cluster"><rect class="cl" x="862.6875" y="8" width="148.859375" height="266"/><g class="cluster-label" transform="translate(883.7421875, 8)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>driven</tspan><tspan> adapters</tspan></tspan></text></g></g></g><g class="cluster"><rect class="cl" x="199.6875" y="8" width="608" height="266"/><g class="cluster-label" transform="translate(449.0234375, 8)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>application</tspan><tspan> core</tspan></tspan></text></g></g></g><g class="cluster"><rect class="cl" x="8" y="49" width="136.6875" height="184"/><g class="cluster-label" transform="translate(20.796875, 49)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>driving</tspan><tspan> adapters</tspan></tspan></text></g></g></g></g><g class="edgePaths"><path d="M117.188,100L121.771,100C126.354,100,135.521,100,144.688,100C153.854,100,163.021,100,172.188,100C181.354,100,190.521,100,204.219,100C217.917,100,236.146,100,245.26,100L254.375,100" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M116.336,182L121.061,182C125.786,182,135.237,182,144.546,182C153.854,182,163.021,182,172.188,182C181.354,182,190.521,182,199.021,182C207.521,182,215.354,182,219.271,182L223.188,182" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M363.906,100L373.688,100C383.469,100,403.031,100,419.231,103.047C435.431,106.095,448.269,112.19,454.688,115.237L461.107,118.284" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M395.094,182L399.677,182C404.26,182,413.427,182,424.429,178.953C435.431,175.905,448.269,169.81,454.688,166.763L461.107,163.716" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M531.07,120L541.777,109.833C552.484,99.667,573.898,79.333,591.51,69.167C609.122,59,622.932,59,629.837,59L636.742,59" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M567.813,141L572.396,141C576.979,141,586.146,141,594.646,141C603.146,141,610.979,141,614.896,141L618.813,141" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M531.07,162L541.777,172.167C552.484,182.333,573.898,202.667,593.917,212.833C613.935,223,632.557,223,641.868,223L651.18,223" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M762.258,59L769.829,59C777.401,59,792.544,59,804.699,59C816.854,59,826.021,59,835.188,59C844.354,59,853.521,59,862.021,59C870.521,59,878.354,59,882.271,59L886.188,59" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M780.188,141L784.771,141C789.354,141,798.521,141,807.688,141C816.854,141,826.021,141,835.188,141C844.354,141,853.521,141,862.277,141C871.034,141,879.38,141,883.553,141L887.727,141" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/><path d="M747.82,223L757.798,223C767.776,223,787.732,223,802.293,223C816.854,223,826.021,223,835.188,223C844.354,223,853.521,223,862.62,223C871.719,223,880.75,223,885.266,223L889.781,223" class="flowchart-link" marker-end="url(#rx_flowchart-v2-pointEnd)"/></g><g class="nodes"><g class="node adp" transform="translate(76.34375, 100)"><rect class="basic" x="-40.84375" y="-21" width="81.6875" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Rack</tspan></tspan></text></g></g></g><g class="node adp" transform="translate(76.34375, 182)"><rect class="basic" x="-39.9921875" y="-21" width="79.984375" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Thor</tspan></tspan></text></g></g></g><g class="node port" transform="translate(311.140625, 100)"><rect class="basic" x="-52.765625" y="-21" width="105.53125" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>HttpApp</tspan></tspan></text></g></g></g><g class="node port" transform="translate(311.140625, 182)"><rect class="basic" x="-83.953125" y="-21" width="167.90625" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>CommandInvoker</tspan></tspan></text></g></g></g><g class="node core" transform="translate(508.953125, 141)"><rect class="basic" x="-58.859375" y="-21" width="117.71875" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>pure</tspan><tspan> Ruby</tspan></tspan></text></g></g></g><g class="node port" transform="translate(701.5, 59)"><rect class="basic" x="-60.7578125" y="-21" width="121.515625" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Repository</tspan></tspan></text></g></g></g><g class="node port" transform="translate(701.5, 141)"><rect class="basic" x="-78.6875" y="-21" width="157.375" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>TemplateEngine</tspan></tspan></text></g></g></g><g class="node port" transform="translate(701.5, 223)"><rect class="basic" x="-46.3203125" y="-21" width="92.640625" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Server</tspan></tspan></text></g></g></g><g class="node adp" transform="translate(937.1171875, 59)"><rect class="basic" x="-46.9296875" y="-21" width="93.859375" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>SQLite</tspan></tspan></text></g></g></g><g class="node adp" transform="translate(937.1171875, 141)"><rect class="basic" x="-45.390625" y="-21" width="90.78125" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Erubis</tspan></tspan></text></g></g></g><g class="node adp" transform="translate(937.1171875, 223)"><rect class="basic" x="-43.3359375" y="-21" width="86.671875" height="42"/><g class="label" transform="translate(0, -9)"><g><text y="-10.1"><tspan x="0" y="-0.1em" dy="1.1em"><tspan>Puma</tspan></tspan></text></g></g></g></g></g></g></svg></div>
+        <figcaption>Calls enter from the left and leave on the right. Rack and Thor are the driving adapters, and each one calls a driving port: <code>HttpApp</code> or <code>CommandInvoker</code>. Both ports reach the same pure Ruby core. The core never calls an adapter directly. It calls a driven port instead, so <code>Repository</code> reaches SQLite, <code>TemplateEngine</code> reaches Erubis, and <code>Server</code> reaches Puma. Swap the adapter on the far side and the core does not change.</figcaption>
+      </figure>
+
+      <h3>Why hexagonal</h3>
+      <p>Alistair Cockburn named the pattern in 2005 to describe one recurring problem: applications get strangled by their I/O. The HTTP framework, the database, the template engine, and the queue each end up touching every layer. So a change to "use a different database" becomes a change everywhere.</p>
+      <p>Hexagonal flips that relationship. The application is one thing, and every piece of I/O is an adapter the application can swap. Driving adapters call into the app: HTTP, a CLI, a message queue. Driven adapters are what the app calls out to: the database, the file system, a third-party API. Between the two sit the ports, which are the application's interface contracts.</p>
+
+      <h3>What "Cockburn-strict" means</h3>
+      <p>Three rules are non-negotiable:</p>
+      <ol>
+        <li>The core has no knowledge of the outside world. It imports no infrastructure library, and it names no <code>Rack</code>, <code>SQLite3</code>, or <code>Puma</code> constant.</li>
+        <li>Dependencies point inward. Adapters depend on ports, ports depend on nothing, and the core depends on the ports it consumes.</li>
+        <li>Anything crossing a port is a plain value object, not an infrastructure type.</li>
+      </ol>
+      <p>The payoff is testability. The entire core runs without booting Rack, opening a database, or touching disk. Swapping SQLite for Postgres becomes "write a new adapter against the existing Repository port." Adding a capability becomes "define a port, write the adapter."</p>
+
+      <h3>The three layers</h3>
+      <ul>
+        <li><strong>Core</strong> (<code>lib/reins/core/**</code>) is pure domain. It knows nothing about Rack, SQLite, Erubis, Puma, Thor, or the filesystem. A spec enforces the boundary (<code>spec/reins/core_boundary_spec.rb</code>), so the core cannot even <code>require</code> those libraries.</li>
+        <li><strong>Ports</strong> (<code>lib/reins/ports/{driving,driven}/**</code>) are Ruby modules with a frozen <code>CONTRACT</code> hash. That hash lists the methods every adapter must implement.</li>
+        <li><strong>Adapters</strong> (<code>lib/reins/adapters/{driving,driven}/**</code>) are the concrete implementations. <code>Adapters::Driving::Rack::App</code> is the Rack-facing entry point. <code>Adapters::Driven::Sqlite::Repository</code> is the default persistence adapter, and <code>Adapters::Driven::Memory::Repository</code> is the in-memory one used by tests.</li>
+      </ul>
+
+      <h4>The ports that ship</h4>
+      <p>Two driving ports carry the outside world into the core:</p>
+      <ul>
+        <li><code>HttpApp</code></li>
+        <li><code>CommandInvoker</code></li>
+      </ul>
+      <p>Eleven driven ports carry the core back out:</p>
+      <ul>
+        <li><code>Repository</code>, <code>SchemaInspector</code>, <code>SchemaMigrator</code></li>
+        <li><code>TemplateStore</code>, <code>TemplateEngine</code></li>
+        <li><code>FileSystem</code>, <code>ProcessRunner</code>, <code>Server</code></li>
+        <li><code>EnvReader</code>, <code>Clock</code>, <code>Autoloader</code></li>
+      </ul>
+
+      <h3>Profiles</h3>
+      <p><code>Reins::Application</code> picks a profile at boot. A profile is a named bundle of default adapters.</p>
+      <div class="scroller">
+        <table>
+          <caption>Default adapter per port, by profile.</caption>
+          <thead>
+            <tr><th scope="col">Profile</th><th scope="col">Repository</th><th scope="col">Server</th><th scope="col">Template</th><th scope="col">Clock</th><th scope="col">EnvReader</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>:standard</code> (default)</th><td>SQLite</td><td>Puma</td><td>Erubis + Filesystem</td><td>System</td><td>System</td></tr>
+            <tr><th scope="row"><code>:test</code></th><td>Memory</td><td>&mdash;</td><td>Erubis + Filesystem</td><td>Fixed</td><td>Memory</td></tr>
+            <tr><th scope="row"><code>:slim</code></th><td>nil</td><td>nil</td><td>nil</td><td>nil</td><td>nil</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>reins new myapp</code> uses <code>:standard</code>. <code>reins new myapp --slim</code> uses <code>:slim</code>, so every adapter slot is visible and nil in your <code>config/application.rb</code>. You fill them in yourself.</p>
+
+      <h3>Add your own port and adapter</h3>
+      <p>App authors can extend the hexagon. To integrate a payment provider, generate the port and an adapter for it:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> generate port payment_gateway
+<span class="t-kw">reins</span> generate adapter stripe <span class="t-const">--port</span>=payment_gateway</code></pre>
+      <p>The port file declares its direction and contract through a small DSL:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">require</span> <span class="t-str">"reins/port"</span>
+
+<span class="t-kw">module</span> <span class="t-const">PaymentGateway</span>
+  <span class="t-kw">extend</span> <span class="t-const">Reins::Port</span>
+
+  direction <span class="t-sym">:driven</span>
+
+  contract  <span class="t-sym">charge:</span> <span class="t-num">3</span>,   <span class="t-com"># (amount, currency, source_id)</span>
+            <span class="t-sym">refund:</span> <span class="t-num">1</span>    <span class="t-com"># (charge_id)</span>
+<span class="t-kw">end</span></code></pre>
+      <p>The <code>extend Reins::Port</code> line is the visible signal that this module is a port. <code>direction</code> and <code>contract</code> set up the <code>DIRECTION</code> and <code>CONTRACT</code> constants, then register the port in <code>Reins::Port.all</code>.</p>
+      <p>The adapter <code>include</code>s the port and implements every method. A test adapter follows the same pattern with an in-memory store. Wire the adapter at the composition root, in <code>config/application.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">class</span> <span class="t-const">Blog::Application</span> &lt; <span class="t-const">Reins::Application</span>
+  profile <span class="t-sym">:standard</span>
+
+  adapters <span class="t-kw">do</span> |a|
+    a.payment_gateway = <span class="t-const">MyApp::Adapters::Stripe</span>.new(<span class="t-sym">api_key:</span> <span class="t-const">ENV</span>.fetch(<span class="t-str">"STRIPE_KEY"</span>))
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+
+      <h4>Port presets</h4>
+      <p>The framework's own ports ship as presets. Reach for one when you want to swap a port wholesale, or when you want to read the pattern.</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> generate port <span class="t-const">--rack</span>     <span class="t-com"># HTTP driving port + Rack adapter</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--sqlite</span>   <span class="t-com"># Repository + SchemaInspector + SchemaMigrator</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--puma</span>     <span class="t-com"># Server port + Puma adapter</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--memory</span>   <span class="t-com"># in-memory test adapters</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--list</span>     <span class="t-com"># print every preset</span></code></pre>
+
+      <h4>Test your adapter</h4>
+      <p>Every adapter spec asserts the port contract:</p>
+      <pre><code class="lang-ruby">it <span class="t-str">"responds to every method on the PaymentGateway port contract"</span> <span class="t-kw">do</span>
+  <span class="t-const">PaymentGateway::CONTRACT</span>.each_key <span class="t-kw">do</span> |name|
+    expect(adapter).to respond_to(name), <span class="t-str">"missing #{name}"</span>
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+      <p>That is the contract test. Beyond it, write the behavior specs you would write for any class: feed input, check output.</p>
+    </section>
+
+    <!-- ---------- cli ---------- -->
+    <section class="panel" id="cli" aria-labelledby="cli-h">
+      <h2 id="cli-h">CLI reference</h2>
+      <p class="sub">Every command the <code>reins</code> executable ships with.</p>
+
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> new &lt;name&gt; [<span class="t-const">--slim</span>]                  <span class="t-com"># scaffold a runnable project</span>
+<span class="t-kw">reins</span> server                               <span class="t-com"># boot Puma on port 8000</span>
+<span class="t-kw">reins</span> routes                               <span class="t-com"># print the route table</span>
+<span class="t-kw">reins</span> console                              <span class="t-com"># IRB with the app loaded</span>
+
+<span class="t-kw">reins</span> generate controller Posts index show
+<span class="t-kw">reins</span> generate model Post title:string body:text
+<span class="t-kw">reins</span> generate scaffold Post title:string body:text
+<span class="t-kw">reins</span> generate migration AddPublishedAtToPosts published_at:datetime
+
+<span class="t-kw">reins</span> generate port NAME [<span class="t-const">--driving</span> | <span class="t-const">--driven</span>]   <span class="t-com"># new port module</span>
+<span class="t-kw">reins</span> generate adapter NAME <span class="t-const">--port</span>=PORT           <span class="t-com"># new adapter for a port</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--PRESET</span>                      <span class="t-com"># rack | sqlite | thor | puma | ...</span>
+<span class="t-kw">reins</span> generate port <span class="t-const">--list</span>                        <span class="t-com"># show every preset</span>
+<span class="t-kw">reins</span> generate test PORT_NAME                     <span class="t-com"># spy + use-case spec for a port</span>
+<span class="t-kw">reins</span> generate use_case NAME [dep ...]            <span class="t-com"># application service object</span>
+
+<span class="t-kw">reins</span> generate config [<span class="t-const">--slim</span>]             <span class="t-com"># write the default config block</span>
+<span class="t-kw">reins</span> db:create / db:drop / db:migrate / db:rollback / db:schema:dump
+<span class="t-kw">reins</span> test                                 <span class="t-com"># runs `bundle exec rspec`</span></code></pre>
+    </section>
+
+    <!-- ================= GUIDE ================= -->
+    <section class="panel" id="guide" aria-labelledby="guide-h">
+      <h2 id="guide-h">Build a blog with Reins</h2>
+      <p class="sub">A getting-started guide that exercises every layer.</p>
+
+      <p>This guide builds a small blog from scratch. By the end you will have created posts, listed them, validated them, and added comments. If you have used Rails, the shape will feel familiar, and each step flags the differences as they come up.</p>
+      <p>Each step is short. Run the commands in order, because later steps depend on files that earlier steps write.</p>
+
+      <h3 id="prerequisites">Prerequisites</h3>
+      <ul>
+        <li>Ruby 3.3 or newer. Check with <code>ruby -v</code>.</li>
+        <li>Bundler. Run <code>gem install bundler</code> if you need it.</li>
+        <li>The <code>reins</code> CLI, which arrives with the <code>reins-web</code> gem.</li>
+      </ul>
+      <pre><code class="lang-shell"><span class="t-kw">gem</span> install reins-web
+<span class="t-kw">reins</span> <span class="t-const">-h</span></code></pre>
+
+      <h3 id="create-app">1. Create the application</h3>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> new blog
+<span class="t-kw">cd</span> blog
+<span class="t-kw">bin/setup</span></code></pre>
+      <p><code>reins new</code> writes the project skeleton. <code>bin/setup</code> then runs <code>bundle install</code> and creates the development database. Here is the tree it produces:</p>
+      <pre><code class="lang-tree">blog/
+├── Gemfile              <span class="t-com"># reins-web, puma, sqlite3, erubis, zeitwerk, rackup, plus rspec and rerun</span>
+├── config.ru            <span class="t-com"># Rack entry point</span>
+├── bin/{reins,setup,console}
+├── config/
+│   ├── application.rb   <span class="t-com"># Blog::Application &lt; Reins::Application</span>
+│   ├── routes.rb        <span class="t-com"># Reins.application.route do ... end</span>
+│   ├── database.yml     <span class="t-com"># one section per env</span>
+│   └── environments/{development,test,production}.rb
+├── app/
+│   ├── controllers/{application_controller,welcome_controller}.rb
+│   ├── models/application_record.rb
+│   └── views/
+│       ├── layouts/application.html.erb
+│       └── welcome/index.html.erb
+├── db/migrate/
+├── public/{404,422,500}.html
+└── spec/spec_helper.rb</code></pre>
+      <p>Boot it:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> server</code></pre>
+      <p>Visit <code>http://localhost:8000</code>. You will see "It works!", served from <code>app/views/welcome/index.html.erb</code>.</p>
+
+      <h3 id="say-hello">2. Say hello</h3>
+      <p><code>WelcomeController#index</code> renders the welcome page. Open <code>app/views/welcome/index.html.erb</code> and edit it:</p>
+      <pre><code class="lang-erb"><span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>Welcome to my blog<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span>Built with <span class="t-tag">&lt;a</span> <span class="t-attr">href</span>=<span class="t-str">"https://rubygems.org/gems/reins-web"</span><span class="t-tag">&gt;</span>Reins<span class="t-tag">&lt;/a</span><span class="t-tag">&gt;</span>.<span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span></code></pre>
+      <p>To see the change, stop the server with <code>Ctrl-C</code> and run <code>reins server</code> again. For automatic reloading during development, boot the server through rerun instead:</p>
+      <pre><code class="lang-shell"><span class="t-kw">bundle</span> exec rerun reins server</code></pre>
+      <p><code>reins routes</code> prints the route table:</p>
+      <div class="scroller">
+      <pre><code class="lang-output"><span class="t-com">Prefix  Verb  URI Pattern  Controller#Action</span>
+root    GET   /            welcome#index</code></pre>
+      </div>
+
+      <h3 id="generate-post">3. Generate a Post resource</h3>
+      <p>A blog needs posts. Generate the scaffold:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> generate scaffold Post title:string body:text</code></pre>
+      <p>That command creates:</p>
+      <ul>
+        <li><code>app/models/post.rb</code>, holding <code>class Post &lt; ApplicationRecord</code></li>
+        <li><code>db/migrate/&lt;timestamp&gt;_create_posts.rb</code>, the table definition</li>
+        <li><code>app/controllers/posts_controller.rb</code>, with full CRUD: index, show, new, create, edit, update, destroy</li>
+        <li><code>app/views/posts/{index,show,new,edit}.html.erb</code> plus <code>_form.html.erb</code></li>
+        <li><code>spec/models/post_spec.rb</code>, a spec stub</li>
+        <li>A <code>resources :posts</code> line appended to <code>config/routes.rb</code></li>
+      </ul>
+      <p>Apply the migration:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> db:migrate</code></pre>
+      <p>Boot the server again and visit <code>http://localhost:8000/posts</code>. You can create, list, edit, and delete posts. <code>reins routes</code> now includes the seven RESTful actions:</p>
+      <div class="scroller">
+      <pre><code class="lang-output"><span class="t-com">Prefix     Verb    URI Pattern      Controller#Action</span>
+root       GET     /                welcome#index
+posts      GET     /posts           posts#index
+new_post   GET     /posts/new       posts#new
+           POST    /posts           posts#create
+post       GET     /posts/:id       posts#show
+edit_post  GET     /posts/:id/edit  posts#edit
+           PUT     /posts/:id       posts#update
+           PATCH   /posts/:id       posts#update
+           DELETE  /posts/:id       posts#destroy</code></pre>
+      </div>
+      <p>The named-route helpers are available in views and controllers: <code>posts_path</code>, <code>post_path(id)</code>, <code>new_post_path</code>, and <code>edit_post_path(id)</code>.</p>
+
+      <h3 id="validations">4. Add validations</h3>
+      <p>Open <code>app/models/post.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">class</span> <span class="t-const">Post</span> &lt; <span class="t-const">ApplicationRecord</span>
+  validates <span class="t-sym">:title</span>, <span class="t-sym">presence:</span> <span class="t-kw">true</span>, <span class="t-sym">length:</span> { <span class="t-sym">in:</span> <span class="t-num">1</span>..<span class="t-num">100</span> }
+  validates <span class="t-sym">:body</span>, <span class="t-sym">presence:</span> <span class="t-kw">true</span>
+<span class="t-kw">end</span></code></pre>
+      <p>Visit <code>/posts/new</code> and submit an empty form. The scaffold renders the form again, but it does not show the errors yet. Edit <code>app/views/posts/_form.html.erb</code> to display them:</p>
+      <pre><code class="lang-erb"><span class="t-erb">&lt;%=</span> form_with(<span class="t-sym">url:</span> <span class="t-str">"/posts"</span>, <span class="t-sym">method:</span> record.persisted? ? <span class="t-sym">:put</span> : <span class="t-sym">:post</span>) <span class="t-erb">%&gt;</span>
+  <span class="t-erb">&lt;%</span> <span class="t-kw">if</span> record.errors.full_messages.any? <span class="t-erb">%&gt;</span>
+    <span class="t-tag">&lt;ul</span> <span class="t-attr">class</span>=<span class="t-str">"errors"</span><span class="t-tag">&gt;</span>
+      <span class="t-erb">&lt;%</span> record.errors.full_messages.each <span class="t-kw">do</span> |msg| <span class="t-erb">%&gt;</span>
+        <span class="t-tag">&lt;li</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%==</span> msg <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/li</span><span class="t-tag">&gt;</span>
+      <span class="t-erb">&lt;%</span> <span class="t-kw">end</span> <span class="t-erb">%&gt;</span>
+    <span class="t-tag">&lt;/ul</span><span class="t-tag">&gt;</span>
+  <span class="t-erb">&lt;%</span> <span class="t-kw">end</span> <span class="t-erb">%&gt;</span>
+  <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span>
+    <span class="t-erb">&lt;%=</span> label <span class="t-sym">:title</span> <span class="t-erb">%&gt;</span><span class="t-tag">&lt;br</span><span class="t-tag">&gt;</span>
+    <span class="t-erb">&lt;%=</span> text_field <span class="t-sym">:title</span>, <span class="t-sym">value:</span> record.title <span class="t-erb">%&gt;</span>
+  <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span>
+    <span class="t-erb">&lt;%=</span> label <span class="t-sym">:body</span> <span class="t-erb">%&gt;</span><span class="t-tag">&lt;br</span><span class="t-tag">&gt;</span>
+    <span class="t-erb">&lt;%=</span> text_area <span class="t-sym">:body</span>, <span class="t-sym">value:</span> record.body <span class="t-erb">%&gt;</span>
+  <span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;div</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> submit <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/div</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span></code></pre>
+      <p>Invalid submissions now show their errors inline. The scaffold's <code>create</code> action already returns 422 on validation failure, so this edit only changes what the user sees.</p>
+
+      <h3 id="index-view">5. Customize the index view</h3>
+      <p>Open <code>app/views/posts/index.html.erb</code>. The scaffold writes a bare table, so replace it with something more useful:</p>
+      <pre><code class="lang-erb"><span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span>All posts<span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> link_to <span class="t-str">"New post"</span>, new_post_path, <span class="t-sym">class:</span> <span class="t-str">"btn"</span> <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
+
+<span class="t-erb">&lt;%</span> <span class="t-sym">@records</span>.each <span class="t-kw">do</span> |post| <span class="t-erb">%&gt;</span>
+  <span class="t-tag">&lt;article</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;h2</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> link_to post.title, post_path(post.id) <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/h2</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> post.body <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;/article</span><span class="t-tag">&gt;</span>
+<span class="t-erb">&lt;%</span> <span class="t-kw">end</span> <span class="t-erb">%&gt;</span></code></pre>
+      <p><code>link_to</code>, <code>new_post_path</code>, and <code>post_path</code> are all built-in helpers.</p>
+
+      <h3 id="logger">6. Use Reins.logger</h3>
+      <p>The framework writes to <code>log/&lt;env&gt;.log</code> at the configured level. Add a log line to the <code>create</code> action in <code>app/controllers/posts_controller.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">def</span> create
+  <span class="t-sym">@record</span> = <span class="t-const">Post</span>.new(record_params)
+  <span class="t-kw">if</span> <span class="t-sym">@record</span>.save
+    <span class="t-const">Reins</span>.logger.info(<span class="t-str">"Created post #{@record.id} - #{@record.title.inspect}"</span>)
+    redirect_to <span class="t-str">"/posts/#{@record.id}"</span>
+  <span class="t-kw">else</span>
+    render <span class="t-sym">:new</span>, <span class="t-sym">status:</span> <span class="t-sym">:unprocessable_entity</span>
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+      <p>Tail the log:</p>
+      <pre><code class="lang-shell"><span class="t-kw">tail</span> <span class="t-const">-f</span> log/development.log</code></pre>
+
+      <h3 id="comments">7. Add comments</h3>
+      <p>Posts need comments. Generate a model and its migration:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> generate model Comment post_id:integer body:text
+<span class="t-kw">reins</span> db:migrate</code></pre>
+      <p>Wire up the association in <code>app/models/post.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">class</span> <span class="t-const">Post</span> &lt; <span class="t-const">ApplicationRecord</span>
+  has_many <span class="t-sym">:comments</span>, <span class="t-sym">foreign_key:</span> <span class="t-str">"post_id"</span>
+
+  validates <span class="t-sym">:title</span>, <span class="t-sym">presence:</span> <span class="t-kw">true</span>, <span class="t-sym">length:</span> { <span class="t-sym">in:</span> <span class="t-num">1</span>..<span class="t-num">100</span> }
+  validates <span class="t-sym">:body</span>, <span class="t-sym">presence:</span> <span class="t-kw">true</span>
+<span class="t-kw">end</span></code></pre>
+      <p>And in <code>app/models/comment.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">class</span> <span class="t-const">Comment</span> &lt; <span class="t-const">ApplicationRecord</span>
+  belongs_to <span class="t-sym">:post</span>
+
+  validates <span class="t-sym">:body</span>, <span class="t-sym">presence:</span> <span class="t-kw">true</span>
+<span class="t-kw">end</span></code></pre>
+      <p>Now render the comments in <code>app/views/posts/show.html.erb</code>:</p>
+      <pre><code class="lang-erb"><span class="t-tag">&lt;h1</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> <span class="t-sym">@record</span>.title <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/h1</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> <span class="t-sym">@record</span>.body <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
+
+<span class="t-tag">&lt;h2</span><span class="t-tag">&gt;</span>Comments<span class="t-tag">&lt;/h2</span><span class="t-tag">&gt;</span>
+<span class="t-erb">&lt;%</span> <span class="t-sym">@record</span>.comments.each <span class="t-kw">do</span> |comment| <span class="t-erb">%&gt;</span>
+  <span class="t-tag">&lt;article</span><span class="t-tag">&gt;</span>
+    <span class="t-tag">&lt;p</span><span class="t-tag">&gt;</span><span class="t-erb">&lt;%=</span> comment.body <span class="t-erb">%&gt;</span><span class="t-tag">&lt;/p</span><span class="t-tag">&gt;</span>
+  <span class="t-tag">&lt;/article</span><span class="t-tag">&gt;</span>
+<span class="t-erb">&lt;%</span> <span class="t-kw">end</span> <span class="t-erb">%&gt;</span></code></pre>
+      <p><code>@record.comments</code> returns a <code>Reins::Model::Relation</code>, so you can chain calls on it: <code>@record.comments.order(created_at: :desc).limit(5)</code>.</p>
+      <p>To let readers post comments, add a route in <code>config/routes.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-const">Reins</span>.application.route <span class="t-kw">do</span>
+  root <span class="t-str">"welcome#index"</span>
+  resources <span class="t-sym">:posts</span>
+  post <span class="t-str">"/posts/:post_id/comments"</span>, <span class="t-str">"comments#create"</span>, <span class="t-sym">as:</span> <span class="t-sym">:post_comments</span>
+<span class="t-kw">end</span></code></pre>
+      <p>Generate a <code>CommentsController</code>:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> generate controller Comments create</code></pre>
+      <p>Then edit <code>app/controllers/comments_controller.rb</code>:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">class</span> <span class="t-const">CommentsController</span> &lt; <span class="t-const">ApplicationController</span>
+  <span class="t-kw">def</span> create
+    post = <span class="t-const">Post</span>.find(params[<span class="t-sym">:post_id</span>])
+    comment = <span class="t-const">Comment</span>.new(<span class="t-sym">body:</span> params[<span class="t-sym">:body</span>], <span class="t-sym">post_id:</span> post.id)
+
+    <span class="t-kw">if</span> comment.save
+      redirect_to post_path(post.id)
+    <span class="t-kw">else</span>
+      render <span class="t-sym">plain:</span> <span class="t-str">"Comment invalid: #{comment.errors.full_messages.join(', ')}"</span>,
+             <span class="t-sym">status:</span> <span class="t-sym">:unprocessable_entity</span>
+    <span class="t-kw">end</span>
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+      <p>Add a comment form to <code>app/views/posts/show.html.erb</code>:</p>
+      <pre><code class="lang-erb"><span class="t-tag">&lt;h2</span><span class="t-tag">&gt;</span>Add a comment<span class="t-tag">&lt;/h2</span><span class="t-tag">&gt;</span>
+<span class="t-tag">&lt;form</span> <span class="t-attr">action</span>="<span class="t-erb">&lt;%=</span> post_comments_path(<span class="t-sym">post_id:</span> <span class="t-sym">@record</span>.id) <span class="t-erb">%&gt;</span><span class="t-str">" method="</span>post"<span class="t-tag">&gt;</span>
+  <span class="t-erb">&lt;%=</span> text_field <span class="t-sym">:body</span> <span class="t-erb">%&gt;</span>
+  <span class="t-erb">&lt;%=</span> submit <span class="t-str">"Post comment"</span> <span class="t-erb">%&gt;</span>
+<span class="t-tag">&lt;/form</span><span class="t-tag">&gt;</span></code></pre>
+      <p>Visit a post, write a comment, and submit it. The comment appears.</p>
+
+      <h3 id="test-model">8. Test the model</h3>
+      <p>The model generator wrote a stub at <code>spec/models/post_spec.rb</code>. Open it and add real specs:</p>
+      <pre><code class="lang-ruby"><span class="t-kw">require</span> <span class="t-str">"spec_helper"</span>
+
+<span class="t-const">RSpec</span>.describe <span class="t-const">Post</span>, <span class="t-sym">type:</span> <span class="t-sym">:model</span> <span class="t-kw">do</span>
+  it <span class="t-str">"requires a title"</span> <span class="t-kw">do</span>
+    expect(<span class="t-const">Post</span>.new(<span class="t-sym">title:</span> <span class="t-kw">nil</span>, <span class="t-sym">body:</span> <span class="t-str">"x"</span>)).not_to be_valid
+  <span class="t-kw">end</span>
+
+  it <span class="t-str">"saves a valid post"</span> <span class="t-kw">do</span>
+    post = <span class="t-const">Post</span>.new(<span class="t-sym">title:</span> <span class="t-str">"Hello"</span>, <span class="t-sym">body:</span> <span class="t-str">"World"</span>)
+    expect(post.save).to be(<span class="t-kw">true</span>)
+    expect(<span class="t-const">Post</span>.count).to eq(<span class="t-num">1</span>)
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+      <p>The <code>type: :model</code> metadata wraps each example in a database transaction, and that transaction rolls back at the end. So tests do not leak state into each other. Run them:</p>
+      <pre><code class="lang-shell"><span class="t-kw">reins</span> test</code></pre>
+      <p>Or run RSpec directly:</p>
+      <pre><code class="lang-shell"><span class="t-kw">bundle</span> exec rspec</code></pre>
+
+      <h3 id="test-controller">9. Test the controller</h3>
+      <pre><code class="lang-ruby"><span class="t-com"># spec/controllers/posts_controller_spec.rb</span>
+<span class="t-kw">require</span> <span class="t-str">"spec_helper"</span>
+
+<span class="t-const">RSpec</span>.describe <span class="t-const">PostsController</span>, <span class="t-sym">type:</span> <span class="t-sym">:controller</span> <span class="t-kw">do</span>
+  let(<span class="t-sym">:app</span>) { <span class="t-const">Rack::Builder</span>.parse_file(<span class="t-str">"config.ru"</span>) }
+
+  it <span class="t-str">"GET /posts returns 200"</span> <span class="t-kw">do</span>
+    get <span class="t-str">"/posts"</span>
+    expect(last_response).to have_http_status(<span class="t-sym">:ok</span>)
+  <span class="t-kw">end</span>
+
+  it <span class="t-str">"POST /posts with valid params redirects to the new post"</span> <span class="t-kw">do</span>
+    post <span class="t-str">"/posts"</span>, <span class="t-sym">post:</span> { <span class="t-sym">title:</span> <span class="t-str">"Hi"</span>, <span class="t-sym">body:</span> <span class="t-str">"There"</span> }
+    expect(last_response).to redirect_to(<span class="t-str">"/posts/1"</span>)
+  <span class="t-kw">end</span>
+<span class="t-kw">end</span></code></pre>
+      <p>The <code>type: :controller</code> metadata includes <code>Rack::Test::Methods</code> and the custom matchers, <code>have_http_status</code> and <code>redirect_to</code>.</p>
+
+      <h3 id="deploy">10. Deploy notes</h3>
+      <p>For production, set <code>REINS_ENV</code> on each command:</p>
+      <pre><code class="lang-shell"><span class="t-attr">REINS_ENV=</span>production <span class="t-kw">reins</span> db:create
+<span class="t-attr">REINS_ENV=</span>production <span class="t-kw">reins</span> db:migrate
+<span class="t-attr">REINS_ENV=</span>production <span class="t-kw">reins</span> server</code></pre>
+      <p><code>config/environments/production.rb</code> already sets <code>eager_load = true</code>, so the autoloader requires every file at boot and no per-request <code>Module#autoload</code> happens. That file also sets <code>log_level = :info</code>. Add or remove middleware in the same file.</p>
+
+      <h3 id="recap">What you used</h3>
+      <p>Those ten steps exercise every layer of Reins:</p>
+      <ul>
+        <li><strong>Routing:</strong> <code>root</code>, <code>resources</code>, and named verb routes</li>
+        <li><strong>Controllers:</strong> filters, <code>render</code>, <code>redirect_to</code>, <code>params</code>, <code>flash</code></li>
+        <li><strong>Views:</strong> layouts, partials, helpers, auto-escape</li>
+        <li><strong>Models:</strong> validations, associations, the chainable <code>Relation</code></li>
+        <li><strong>Migrations:</strong> scaffolded, then <code>db:migrate</code> and <code>db:rollback</code></li>
+        <li><strong>Generators:</strong> <code>new</code>, <code>generate scaffold</code>, <code>generate model</code>, <code>generate controller</code></li>
+        <li><strong>Environments and autoloading:</strong> Zeitwerk-backed, <code>Reins.env</code>, <code>Reins.config</code></li>
+        <li><strong>Testing:</strong> <code>type: :model</code>, <code>type: :controller</code>, custom matchers</li>
+      </ul>
+      <p>To go deeper, read the source. <code>lib/reins/</code> is intentionally small, one file per concern, and the specs in <code>spec/reins/</code> double as runnable examples.</p>
+
+      <h3 id="errors">Common errors</h3>
+      <dl>
+        <dt>Reins::DoubleResponse</dt>
+        <dd>Your action called <code>render</code>, <code>redirect_to</code>, or <code>head</code> twice.</dd>
+
+        <dt>Reins::MissingTemplate</dt>
+        <dd>Auto-render could not find the template. Check <code>app/views/&lt;controller&gt;/&lt;action&gt;.html.erb</code>.</dd>
+
+        <dt>Reins::ParameterMissing</dt>
+        <dd><code>params.require(...)</code> got a nil or empty value.</dd>
+
+        <dt>Reins::SessionMiddlewareMissing</dt>
+        <dd>You used <code>session</code> or <code>flash</code> without mounting <code>Rack::Session::Cookie</code>.</dd>
+
+        <dt>Reins::AdapterMissing</dt>
+        <dd>A port has no adapter wired at the composition root. Set the slot in <code>config/application.rb</code>.</dd>
+
+        <dt>Reins::ContractViolation</dt>
+        <dd>An adapter does not implement every method in its port's <code>CONTRACT</code>.</dd>
+
+        <dt>Reins::Model::RecordNotFound</dt>
+        <dd><code>Model.find(id)</code> could not find a row. Use <code>find_by</code> for the nil-on-miss form.</dd>
+
+        <dt>Reins::Model::RecordInvalid</dt>
+        <dd><code>save!</code> or <code>create!</code> failed validation. The exception carries the record.</dd>
+
+        <dt>Reins::IrreversibleMigration</dt>
+        <dd><code>change</code> used an operation that cannot be auto-inverted. Add an explicit <code>down</code>.</dd>
+      </dl>
+    </section>
+
+    <!-- ---------- next ---------- -->
+    <section class="panel" id="next" aria-labelledby="next-h">
+      <h2 id="next-h">Where to go next</h2>
+      <p class="sub">Keep digging.</p>
+
+      <ul class="grid">
+        <li class="card">
+          <h3><a href="https://github.com/tacoda/reins/blob/main/README.md">README.md</a></h3>
+          <p>Top-level overview and the CLI reference.</p>
+        </li>
+        <li class="card">
+          <h3><a href="https://github.com/tacoda/reins/blob/main/GUIDE.md">GUIDE.md</a></h3>
+          <p>The same walkthrough, plus the contributor view of the architecture.</p>
+        </li>
+        <li class="card">
+          <h3><a href="https://github.com/tacoda/reins/blob/main/CHANGELOG.md">CHANGELOG.md</a></h3>
+          <p>What landed in each milestone.</p>
+        </li>
+        <li class="card">
+          <h3><a href="https://github.com/tacoda/reins">Source</a></h3>
+          <p><code>lib/reins/</code> is small enough to read end to end in an afternoon.</p>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="page-foot panel">
+      <p>Reins carries the MIT license. <a href="https://www.tacoda.dev">Ian Johnson</a> writes and maintains it.</p>
+    </footer>
+  </main>
+
+  <!-- ============ rail ============ -->
+  <aside class="rail" aria-label="Project details">
+    <section class="panel" aria-labelledby="about-h">
+      <h2 id="about-h">About</h2>
+      <ul class="meta">
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l3 6-9 12L3 9z"/></svg>
+          <span>Gem</span>&nbsp;<code>reins-web</code>
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg>
+          <span>Version</span>&nbsp;2.0.1
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span>Requires</span>&nbsp;Ruby 3.3+
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>License</span>&nbsp;MIT
+        </li>
+        <li>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21 4 16.5v-9z"/></svg>
+          <span>Default port</span>&nbsp;8000
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="ports-h">
+      <h2 id="ports-h">The ports</h2>
+      <p class="sub" style="margin:0 0 10px">Two driving, eleven driven.</p>
+      <ul class="tags">
+        <li>HttpApp</li>
+        <li>CommandInvoker</li>
+        <li>Repository</li>
+        <li>SchemaInspector</li>
+        <li>SchemaMigrator</li>
+        <li>TemplateStore</li>
+        <li>TemplateEngine</li>
+        <li>FileSystem</li>
+        <li>ProcessRunner</li>
+        <li>Server</li>
+        <li>EnvReader</li>
+        <li>Clock</li>
+        <li>Autoloader</li>
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="links-h">
+      <h2 id="links-h">Links</h2>
+      <ul class="meta">
+        <li><a href="https://github.com/tacoda/reins">Source on GitHub</a></li>
+        <li><a href="https://rubygems.org/gems/reins-web">reins-web on RubyGems</a></li>
+        <li><a href="https://github.com/rack/rack/blob/main/SPEC.rdoc">Rack SPEC</a></li>
+        <li><a href="https://alistair.cockburn.us/hexagonal-architecture/">Hexagonal architecture, Alistair Cockburn</a></li>
+      </ul>
+    </section>
+  </aside>
+</div>
+
+<script>
+  // In-page navigation without touching the URL. Without JS, the plain
+  // anchors still jump to their targets and every section stays visible.
+  document.getElementById('sectionnav').addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    var target = document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    event.preventDefault();
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+</script>

@@ -11,3 +11,6 @@ debug.txt
 test.db
 *.sqlite3
 .test-output/
+# Hugo build output
+/public/
+.hugo_build.lock
